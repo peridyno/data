@@ -69,6 +69,8 @@
                the frequency.
               -->
         </session-management>
+
+        <max-request-size>102400</max-request-size>
     </application-settings>
 
 
