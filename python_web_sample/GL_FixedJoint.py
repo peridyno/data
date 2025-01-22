@@ -1,26 +1,32 @@
 import PyPeridyno as dyno
 
-scene = dyno.SceneGraph()
+scn = dyno.SceneGraph()
 
 rigid = dyno.RigidBodySystem3f()
+scn.add_node(rigid)
 
-newBox = oldBox = dyno.BoxInfo()
-rigidBody = dyno.RigidBodyInfo()
-rigidBody.linear_velocity = dyno.Vector3f([1, 0.0, 1.0])
+box =  dyno.BoxInfo()
+box.center = dyno.Vector3f([0,0,0])
+box.half_length = dyno.Vector3f([0.02, 0.02,0.02])
 
-oldBox.center = dyno.Vector3f([0, 0.1, 0])
-oldBox.half_length = dyno.Vector3f([0.02, 0.02, 0.02])
-oldBoxActor = rigid.add_box(oldBox, rigidBody)
+rbA = dyno.RigidBodyInfo()
+rbB = dyno.RigidBodyInfo()
+rbA.position = dyno.Vector3f([0,0.1,0])
+rbA.linear_velocity = dyno.Vector3f([1, 0, 1])
 
-rigidBody.linear_velocity = dyno.Vector3f([0, 0, 0])
+oldBoxActor = rigid.add_box(box, rbA)
 
-for i in range(10):
-    newBox.center = oldBox.center + dyno.Vector3f([0.0, 0.05, 0.0])
-    newBox.half_length = oldBox.half_length
-    newBoxActor = rigid.add_box(newBox, rigidBody)
+rbA.linear_velocity = dyno.Vector3f([0,0,0])
+
+for i in range(1, 300):
+    rbB.position = rbA.position + dyno.Vector3f([0, 0.05, 0])
+    rbB.angle = dyno.Quat1f(3.14159265358979323846 / 3 * i, dyno.Vector3f([0,1,0]))
+    newBoxActor = rigid.add_box(box, rbB)
+
     fixedJoint = rigid.create_fixed_joint(oldBoxActor, newBoxActor)
-    fixedJoint.set_anchor_point((oldBox.center + newBox.center) / 2)
-    oldBox = newBox
+    fixedJoint.set_anchor_point((rbA.position + rbB.position) / 2)
+
+    rbA = rbB
     oldBoxActor = newBoxActor
 
 mapper = dyno.DiscreteElementsToTriangleSet3f()
@@ -57,5 +63,3 @@ pointRender.set_color(dyno.Color(1, 0, 0))
 pointRender.var_point_size().set_value(0.003)
 contactPointMapper.out_point_set().connect(pointRender.in_point_set())
 rigid.graphics_pipeline().push_module(pointRender)
-
-scene.add_node(rigid)

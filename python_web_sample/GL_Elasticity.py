@@ -1,24 +1,44 @@
 import PyPeridyno as dyno
 
-scene = dyno.SceneGraph()
+scn = dyno.SceneGraph()
 
-root = dyno.StaticBoundary3f()
-root.load_cube(dyno.Vector3f([0, 0, 0]), dyno.Vector3f([1, 1, 1]), 0.005, True)
+cube = dyno.CubeModel3f()
+scn.add_node(cube)
+cube.var_location().set_value(dyno.Vector3f([0.6, 0.2, 0.5]))
+cube.var_length().set_value(dyno.Vector3f([0.1, 0.1, 0.1]))
+cube.graphics_pipeline().disable()
+
+sampler = dyno.ShapeSampler3f()
+scn.add_node(sampler)
+sampler.var_sampling_distance().set_value(0.005)
+sampler.graphics_pipeline().disable()
+
+cube.connect(sampler.import_shape())
+
+initialParticles = dyno.MakeParticleSystem3f()
+scn.add_node(initialParticles)
+
+sampler.state_point_set().promote_output().connect(initialParticles.in_points())
 
 bunny = dyno.ElasticBody3f()
-bunny.connect(root.import_particle_systems())
+scn.add_node(bunny)
 
-bunny.load_particles(dyno.get_asset_path() + "bunny/bunny_points.obj")
-bunny.scale(1.0)
-bunny.translate(dyno.Vector3f([0.5, 0.1, 0.5]))
-bunny.set_visible(True)
+initialParticles.connect(bunny.import_solid_particles())
 
-pointRenderer = dyno.GLPointVisualModule()
-pointRenderer.set_color(dyno.Color(1, 0.2, 1))
-pointRenderer.set_color_map_mode(pointRenderer.ColorMapMode.PER_OBJECT_SHADER)
-bunny.state_point_set().connect(pointRenderer.in_point_set())
-bunny.state_velocity().connect(pointRenderer.in_color())
-bunny.graphics_pipeline().push_module(pointRenderer)
+cubeBoundary = dyno.CubeModel3f()
+scn.add_node(cubeBoundary)
+cubeBoundary.var_location().set_value(dyno.Vector3f([0.5, 0.5, 0.5]))
+cubeBoundary.var_length().set_value(dyno.Vector3f([1, 1, 1]))
+cubeBoundary.set_visible(False)
 
-scene.add_node(root)
-scene.add_node(bunny)
+cube2vol = dyno.BasicShapeToVolume3f()
+scn.add_node(cube2vol)
+cube2vol.var_grid_spacing().set_value(0.02)
+cube2vol.var_inerted().set_value(True)
+cubeBoundary.connect(cube2vol.import_shape())
+
+container = dyno.VolumeBoundary3f()
+scn.add_node(container)
+cube2vol.connect(container.import_volumes())
+
+bunny.connect(container.import_particle_systems())

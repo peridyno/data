@@ -1,3 +1,3 @@
 import PyPeridyno as dyno
 
-scene = dyno.SceneGraph()
+scn = dyno.SceneGraph()

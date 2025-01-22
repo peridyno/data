@@ -1,35 +1,35 @@
 import PyPeridyno as dyno
 
-scene = dyno.SceneGraph()
-scene.set_upper_bound(dyno.Vector3f([3, 3, 3]))
-scene.set_lower_bound(dyno.Vector3f([-3, -3, -3]))
-scene.set_gravity(dyno.Vector3f([0, 0, 0]))
+scn = dyno.SceneGraph()
+scn.set_upper_bound(dyno.Vector3f([3, 3, 3]))
+scn.set_lower_bound(dyno.Vector3f([-3, -3, -3]))
+scn.set_gravity(dyno.Vector3f([0, 0, 0]))
 
 ptsLoader = dyno.PointsLoader3f()
+scn.add_node(ptsLoader)
 ptsLoader.var_file_name().set_value(dyno.FilePath(dyno.get_asset_path() + "fish/FishPoints.obj"))
 ptsLoader.var_rotation().set_value(dyno.Vector3f([0, 0, 3.1415926]))
 ptsLoader.var_location().set_value(dyno.Vector3f([0, 0, 0.23]))
 initialParticles = dyno.MakeParticleSystem3f()
+scn.add_node(initialParticles)
 initialParticles.var_initial_velocity().set_value(dyno.Vector3f([0, 0, -1.5]))
 ptsLoader.out_point_set().promote_output().connect(initialParticles.in_points())
 
 ptsLoader2 = dyno.PointsLoader3f()
+scn.add_node(ptsLoader2)
 ptsLoader2.var_file_name().set_value(dyno.FilePath(dyno.get_asset_path() + "fish/FishPoints.obj"))
 ptsLoader2.var_rotation().set_value(dyno.Vector3f([0, 0, 0]))
 ptsLoader2.var_location().set_value(dyno.Vector3f([0, 0, -0.23]))
 initialParticles2 = dyno.MakeParticleSystem3f()
+scn.add_node(initialParticles2)
 initialParticles2.var_initial_velocity().set_value(dyno.Vector3f([0, 0, 1.5]))
 ptsLoader2.out_point_set().promote_output().connect(initialParticles2.in_points())
 
-fluid = dyno.DualParticleFluidSystem3f()
+fluid = dyno.DualParticleFluid3f()
+scn.add_node(fluid)
 fluid.var_reshuffle_particles().set_value(True)
 initialParticles.connect(fluid.import_initial_states())
 initialParticles2.connect(fluid.import_initial_states())
-
-# Create a boundary
-boundary = dyno.StaticBoundary3f()
-
-fluid.connect(boundary.import_particle_systems())
 
 calculateNorm = dyno.CalculateNorm3f()
 fluid.state_velocity().connect(calculateNorm.in_vec())
@@ -62,10 +62,3 @@ vpRender.set_color_map_mode(vpRender.ColorMapMode.PER_VERTEX_SHADER)
 fluid.state_virtual_pointSet().connect(vpRender.in_point_set())
 vpRender.var_point_size().set_value(0.0005)
 fluid.graphics_pipeline().push_module(vpRender)
-
-scene.add_node(ptsLoader)
-scene.add_node(initialParticles)
-scene.add_node(ptsLoader2)
-scene.add_node(initialParticles2)
-scene.add_node(fluid)
-scene.add_node(boundary)

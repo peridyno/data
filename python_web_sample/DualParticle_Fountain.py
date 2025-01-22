@@ -1,10 +1,11 @@
 import PyPeridyno as dyno
 
-scene = dyno.SceneGraph()
-scene.set_upper_bound(dyno.Vector3f([3, 3, 3]))
-scene.set_lower_bound(dyno.Vector3f([-3, -3, -3]))
+scn = dyno.SceneGraph()
+scn.set_upper_bound(dyno.Vector3f([3, 3, 3]))
+scn.set_lower_bound(dyno.Vector3f([-3, -3, -3]))
 
 emitter = dyno.PoissonEmitter3f()
+scn.add_node(emitter)
 emitter.var_rotation().set_value(dyno.Vector3f([0, 0, -180]))
 emitter.var_sampling_distance().set_value(0.008)
 emitter.var_emitter_shape().get_data_ptr().set_current_key(1)
@@ -13,8 +14,8 @@ emitter.var_height().set_value(0.1)
 emitter.var_velocity_magnitude().set_value(1.5)
 emitter.var_location().set_value(dyno.Vector3f([0, 0.5, 0]))
 
-fluid = dyno.DualParticleFluidSystem3f()
-# fluid.var_reshuffle_particles().set_value(True)
+fluid = dyno.DualParticleFluid3f()
+scn.add_node(fluid)
 emitter.connect(fluid.import_particle_emitters())
 
 calculateNorm = dyno.CalculateNorm3f()
@@ -49,5 +50,3 @@ fluid.state_virtual_pointSet().connect(vpRender.in_point_set())
 vpRender.var_point_size().set_value(0.0005)
 fluid.graphics_pipeline().push_module(vpRender)
 
-scene.add_node(emitter)
-scene.add_node(fluid)
