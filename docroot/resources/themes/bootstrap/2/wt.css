@@ -644,6 +644,26 @@
   background-color: #EEEEEE;
   outline: 1px dotted black;
 }
+
+.Wt-drop-site-top {
+    box-shadow: 0 2px 0 #000 inset;
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    width:100%;
+    height:100%;
+    pointer-events: none;
+}
+.Wt-drop-site-bottom {
+    box-shadow: 0 -2px 0 #000 inset;
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    width:100%;
+    height:100%;
+    pointer-events: none;
+}
+
 body.Wt-rtl .Wt-itemview .Wt-tv-rh,
 body.Wt-rtl .Wt-itemview .Wt-tv-sh {
   float: left;
@@ -920,12 +940,12 @@ body.Wt-rtl .Wt-sbspacer {
   width: 19px;
 }
 .Wt-treeview .Wt-ctrl.expand {
-  background-image: url(../nav-plus.gif);
+  background-image: url(nav-plus.gif);
   background-repeat: no-repeat;
   background-position: 0 center;
 }
 .Wt-treeview .Wt-ctrl.collapse {
-  background: url(../nav-minus.gif);
+  background: url(nav-minus.gif);
   background-repeat: no-repeat;
   background-position: 0 center;
 }
@@ -973,10 +993,10 @@ body.Wt-rtl .Wt-treeview .Wt-ctrl {
   float: right;
 }
 body.Wt-rtl .Wt-treeview .Wt-ctrl.expand {
-  background-image: url(../nav-plus-rtl.gif);
+  background-image: url(nav-plus-rtl.gif);
 }
 body.Wt-rtl .Wt-treeview .Wt-ctrl.collapse {
-  background-image: url(../nav-minus-rtl.gif);
+  background-image: url(nav-minus-rtl.gif);
 }
 body.Wt-rtl .Wt-treeview .Wt-ctrl.noexpand {
   background-image: url(../../../line-middle-rtl.gif);
