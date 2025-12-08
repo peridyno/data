@@ -649,7 +649,7 @@
 						"POSITION":1
 					},
 					"indices":0,
-					"material":4
+					"material":0
 				},
 				{
 					"attributes":{
@@ -660,7 +660,7 @@
 						"POSITION":7
 					},
 					"indices":6,
-					"material":4
+					"material":0
 				},
 				{
 					"attributes":{
@@ -671,7 +671,7 @@
 						"POSITION":13
 					},
 					"indices":12,
-					"material":4
+					"material":0
 				},
 				{
 					"attributes":{
@@ -682,7 +682,7 @@
 						"POSITION":19
 					},
 					"indices":18,
-					"material":4
+					"material":0
 				},
 				{
 					"attributes":{
@@ -693,7 +693,7 @@
 						"POSITION":25
 					},
 					"indices":24,
-					"material":4
+					"material":0
 				},
 				{
 					"attributes":{
@@ -704,7 +704,7 @@
 						"POSITION":31
 					},
 					"indices":30,
-					"material":5
+					"material":1
 				}
 			],
 			"name":"fbxcharacterimport1"
@@ -720,63 +720,31 @@
 	],
 	"materials":[
 		{
-			"name":"principledshader1",
+			"name":"WheelMaterial",
 			"pbrMetallicRoughness":{
-				"metallicFactor":0,
-				"roughnessFactor":0.300000012,			
 				"baseColorTexture":{
 					"index":0
-				}
-			}
-		},
-		{
-			"name":"principledshader1",
-			"pbrMetallicRoughness":{
-				"baseColorFactor":[0,1,0.0689666271,1
-				],
-				"metallicFactor":0,
-				"roughnessFactor":0.300000012
-			}
-		},
-		{
-			"name":"principledshader1",
-			"pbrMetallicRoughness":{
-				"baseColorFactor":[1,0,0.868966579,1
-				],
-				"metallicFactor":0,
-				"roughnessFactor":0.300000012
-			}
-		},
-		{
-			"name":"principledshader1",
-			"pbrMetallicRoughness":{
-				"baseColorFactor":[0,0.606899977,1,1
-				],
-				"metallicFactor":0,
-				"roughnessFactor":0.300000012
-			}
-		},
-		{
-			"name":"principledshader1",
-			"pbrMetallicRoughness":{
-				"metallicFactor":0,
-				"roughnessFactor":1.000000,
-				"baseColorTexture":{
-					"index":0
-				}
+				},
+                "metallicRoughnessTexture": {
+                    "index": 4
+                }
 			},
 			"normalTexture":{
 				"index":2
 			}
 		},
 		{
-			"name":"principledshader1",
+			"name":"BodyMaterial",
 			"pbrMetallicRoughness":{
-				"metallicFactor":0,
-				"roughnessFactor":0.300000012,
 				"baseColorTexture":{
 					"index":1
-				}
+				},
+				"metallicRoughnessTexture": {
+                    "index": 5
+                }
+			},
+			"normalTexture":{
+				"index":3
 			}
 		}
 	],
@@ -795,6 +763,15 @@
 		},
 		{
 			"source":2
+		},
+		{
+			"source":3
+		},
+		{
+			"source":4
+		},
+		{
+			"source":5
 		}
 	],
 	"images":[
@@ -809,7 +786,19 @@
 		{
 			"uri":"Wheel_Normal_OpenGL.png",
 			"mimeType":"image/png"
-		}
+		},
+        {
+            "uri": "Body_Normal_OpenGL.png",
+			"mimeType":"image/png"
+        },
+        {
+            "uri": "Jeep_Wheel_OcclusionRoughnessMetallic.png",
+			"mimeType":"image/png"
+		},
+		{
+            "uri": "Jeep_Body_OcclusionRoughnessMetallic.png",
+			"mimeType":"image/png"
+        }
 	],
 	"scene":0
 }
